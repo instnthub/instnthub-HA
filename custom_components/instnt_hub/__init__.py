@@ -17,6 +17,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN
+from .house import async_setup_house
 from .hub import Hub
 from .lyrics import cache as lyrics_cache
 from .queue import ArtView, queue_with_art
@@ -39,6 +40,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     websocket_api.async_register_command(hass, ws_trophy_game)
     websocket_api.async_register_command(hass, ws_tv_guide)
     hass.http.register_view(ArtView())
+    await async_setup_house(hass)
     return True
 
 
